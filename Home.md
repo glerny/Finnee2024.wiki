@@ -24,6 +24,6 @@ For more information, visit our [GitHub Repository](https://github.com/) and exp
 
 ---
 
-*This wiki has been created with the assistance of Perplexity Pro, an AI assistant designed for precise and effective documentation creation.*
+*This wiki has been created with the assistance of Perplexity Pro.*
 
 Thank you for using Finnee 2024!
