@@ -7,7 +7,7 @@ Finnee 2024 is designed to improve data processing and analysis, particularly fo
 ## Quick Links to Documentation
 
 - [Introduction to MATLAB and Toolbox Installation](Introduction-to-MATLAB-and-Toolbox-Installation)
-- [Why Finnee?](Why Finnee)
+- [Why Finnee?](Why-Finnee)
   Differences between Finnee and other existing tools.
 - [Getting Started with Finnee 2024](Getting-Started)  
   Guides for initial setup and basic workflows.
