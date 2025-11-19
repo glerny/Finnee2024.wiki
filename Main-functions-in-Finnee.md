@@ -17,4 +17,5 @@ The core strength of Finnee lies in its multi-step data transformation pipeline,
 This initializes the toolbox and sets up the environment for subsequent data processing.
 
 For more information, see 
+
 [Finnee constructor method] (Finnee_constructor_method) 
