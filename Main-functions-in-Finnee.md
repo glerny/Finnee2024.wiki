@@ -18,4 +18,4 @@ This initializes the toolbox and sets up the environment for subsequent data pro
 
 For more information, see 
 
-[Finnee constructor method] (Finnee_constructor_method) 
+[Finnee constructor method] (Finnee-constructor-method)
