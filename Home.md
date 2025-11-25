@@ -11,7 +11,10 @@ Finnee 2024 is designed to improve data processing and analysis, particularly fo
   Differences between Finnee and other existing tools.
 - [Getting Started with Finnee 2024](Getting-Started)  
   Guides for initial setup and basic workflows.
-- [Main functions in Finnee](Main-functions-in-Finnee)
+- [Preprocessing and Feature Transformation](Preprocessing-and-Feature-Transformation)
+  Functions that are used to transform whole datasets
+- [Dataset visualisation and features extraction](Dataset-visualisation-and-features-extraction)
+  Extracting profiles and spectra, and quantitative analysis
 - [Future Development](Future-Development)  
   Planned enhancements and upcoming features.
 - [How to get Involved](How-to-get-Involved)  
