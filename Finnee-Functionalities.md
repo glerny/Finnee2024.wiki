@@ -13,3 +13,7 @@ To start using Finnee in MATLAB, create the main Finnee object by running:
 After running, a prompt will ask you to select an mzML file, as well as the name and location of the folder where all data will be aggregated. The folder will be with the extension .fin, and the Finnee object will be saved in it with the name myFinnee.mat. The file AcquisitionData.mat contains metadata for the mzML file used. The folder Dataset1 contains all the original MS scans, saved as binary files with no or minimal transformation (despiking) in the scans folder. 
 
 For more information and additional options, see [Finnee constructor method](Finnee-constructor-method)
+
+---
+
+## 2. Interpolation to new axes
