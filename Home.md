@@ -8,14 +8,14 @@ Finnee 2024 is designed to improve data processing and analysis, particularly fo
 
 - [Introduction to MATLAB and Toolbox Installation](Introduction-to-MATLAB-and-Toolbox-Installation)
 
-- [Why Finnee?](Why-Finnee)
-Differences between Finnee and other existing tools.
+- [Why Finnee?](Why-Finnee)                            
+> Differences between Finnee and other existing tools.
 
 - [Getting Started with Finnee 2024](Getting-Started)  
-Guides for initial setup and basic workflows.
+> Guides for initial setup and basic workflows.
 
-- [Preprocessing and Feature Transformation](Preprocessing-and-Feature-Transformation)
-Functions that are used to transform whole datasets
+- [Finnee Functionalities](Finnee-Functionalities)
+> Functions that are used to transform full datasets
 
 - [Dataset visualisation and features extraction](Dataset-visualisation-and-features-extraction)
 Extracting profiles and spectra, and quantitative analysis
@@ -31,8 +31,10 @@ Solutions to common issues and questions.
 
 - [Changelog](Changelog)  
 Updates and version history.
+***
 
-- [Collaborators, References and Downloads](References)  
+
+[Collaborators, References and Downloads](References)  
 External links, downloads, and citations.
 
 ## Functions in detail
@@ -45,3 +47,7 @@ For more information, visit our [GitHub Repository](https://github.com/) and exp
 *This wiki has been created with the assistance of Perplexity Pro.*
 
 Thank you for using Finnee 2024!
+***
+
+***
+* 
