@@ -8,7 +8,7 @@ Finnee 2024 offers a range of functionalities to enable detailed, accurate, unta
 
 To start using Finnee in MATLAB, create the main Finnee object by running:
 
-`myFinnee = Finnee;` 
+> `myFinnee = Finnee;` 
 
 After running, a prompt will ask you to select an mzML file, as well as the name and location of the folder where all data will be aggregated. The folder will be with the extension .fin, and the Finnee object will be saved in it with the name myFinnee.mat. The file AcquisitionData.mat contains metadata for the mzML file used. The folder Dataset1 contains all the original MS scans, saved as binary files with no or minimal transformation (despiking) in the scans folder. 
 
@@ -22,7 +22,7 @@ The key approach of Finnee is to interpolate all MS scans (recorded as profiles)
 ### Interpolate2d 
 The function Interpolate2d uses a [bilinear approach](https://en.wikipedia.org/wiki/Bilinear_interpolation).
 
-`myFinnee = myFinnee.Interpolate2D(dts, myAxis)`
+> `myFinnee = myFinnee.Interpolate2D(dts, myAxis);`
 
 For more information and additional options, see [Interpolate2D](Interpolate2D)
 
