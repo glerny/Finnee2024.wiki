@@ -21,6 +21,7 @@ The key approach of Finnee is to interpolate all MS scans (recorded as profiles)
 
 ### Interpolate2d 
 The function Interpolate2d uses a [bilinear approach](https://en.wikipedia.org/wiki/Bilinear_interpolation).
-' myFinnee = myFinnee.Interpolate2D(1, myAxis)'
+
+ `myFinnee = myFinnee.Interpolate2D(1, myAxis)`
 
 ## REFERENCES 
