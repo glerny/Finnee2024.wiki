@@ -19,6 +19,8 @@ For more information and additional options, see [Finnee constructor method](Fin
 ## 2. Interpolation to new axes
 The key approach of Finnee is to interpolate all MS scans (recorded as profiles) to a common mz axis, denominated the master axis. While scans are still recorded as usual, this enables the easy retrieval of data matrices with the scan number (or time) in the row and m/z values in the column, facilitating data transformation. All transformations and most data visualisations in Finnee used interpolated data. This step should always be the first done. 
 
+### Interpolate2d 
 The function Interpolate2d uses a [bilinear approach](https://en.wikipedia.org/wiki/Bilinear_interpolation).
+' myFinnee = myFinnee.Interpolate2D(1, myAxis)'
 
 ## REFERENCES 
