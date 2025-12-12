@@ -17,13 +17,21 @@ For more information and additional options, see [Finnee constructor method](Fin
 ---
 
 ## 2. Interpolation to new axes
-The key approach of Finnee is to interpolate all MS scans (recorded as profiles) to a common mz axis, denominated the master axis. While scans are still recorded as usual, this enables the easy retrieval of data matrices with the scan number (or time) in the row and m/z values in the column, facilitating data transformation. All transformations and most data visualisations in Finnee used interpolated data. This step should always be the first done. 
+The key approach of Finnee is to interpolate all MS scans (recorded as profiles) to a common mz axis, denominated the master axis. While scans are still recorded as usual, this enables the easy retrieval of data matrices with the scan number (or time) in the row and m/z values in the column, facilitating data transformation. This function also allows for interpolation of MS scans to a new time axis, allowing the use of a regularly spaced axis. All transformations and most data visualisations in Finnee used interpolated data. This step should always be the first one to be done. 
 
 ### Interpolate2d 
 The function Interpolate2d uses a [bilinear approach](https://en.wikipedia.org/wiki/Bilinear_interpolation).
 
 > `myFinnee = myFinnee.Interpolate2D(dts, myAxis);`
 
+dts (usually 1) is the dataset number where the MS scans are stored. myAxis is used to define the new time and mz axis. If myAxis is not used (e.g. myFinnee = myFinnee.Interpolate2D(dts)), the mzAxis will be interpolated for the axis of the most intense scan, and the time axis is not changed. myAxis is a structure with two fields, myAxis.TimaAxis and myAxis.mzAxis.
+
 For more information and additional options, see [Interpolate2D](Interpolate2D)
+
+## 3. Pseudo enhanced efficiency
+
+### mkDerivatives
+The function mkDerivatives is used to generate $d_2^n(LC-HRMS^1)$
+myFinnee = myFinnee.mkDerivatives(2, 'cycles', [111])
 
 ## REFERENCES 
