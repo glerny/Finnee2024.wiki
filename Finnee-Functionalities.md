@@ -31,7 +31,7 @@ For more information and additional options, see [Interpolate2D](Interpolate2D)
 ## 3. Pseudo enhanced efficiency
 
 ### mkDerivatives
-The function mkDerivatives is used to generate $d_2^n(LC-HRMS^1)$
+The function mkDerivatives is used to generate $d_2^n(\mathrm{LC-HRMS}^1)$
 myFinnee = myFinnee.mkDerivatives(2, 'cycles', [111])
 
 ## REFERENCES 
