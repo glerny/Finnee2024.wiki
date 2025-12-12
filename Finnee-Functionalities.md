@@ -35,4 +35,8 @@ The function mkDerivatives is used to generate $d_2^n(\mathrm{LC-HRMS}^1)$ datas
 
 > `myFinnee = myFinnee.mkDerivatives(dts, 'cycles', myVector)`
 
+dts (usually 1) is the dataset number where the MS scans are stored. In this dataset all the the scan should have been aligned to a master m/z axis, and the intervals in the time axis should be equally spaced (see ## 2. Interpolation to new axes). 
+
+For more information and additional options, see [mkDerivatives ](mkDerivatives)
+
 ## REFERENCES 
