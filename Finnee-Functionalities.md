@@ -35,8 +35,12 @@ The function mkDerivatives is used to generate $d_2^n(\mathrm{LC-HRMS}^1)$ datas
 
 > `myFinnee = myFinnee.mkDerivatives(dts, 'cycles', myVector)`
 
-dts (usually 1) is the dataset number where the MS scans are stored. In this dataset all the the scan should have been aligned to a master m/z axis, and the intervals in the time axis should be equally spaced (see ## 2. Interpolation to new axes). 
+dts (usually 1) is the dataset number where the MS scans are stored. In this dataset, all scans should have been aligned to a master m/z axis, and the time-axis intervals should be equally spaced (see 2. Interpolation to new axes). The 'cycles' code word indicates that the vector that follows will define cycle conditions. The size of the vector indicates the number of cycles, and each element indicates the size of the Gaussian smoothing filter used for each step. Noise control is paramount in this approach, and we recommend testing first with a single element at a size corresponding to the average number of scans per peak. If the first cycle shows that the noise is well-controlled, multiple cycles could be used. As a rule of thumb, the filter should be reduced by roughly 30% per cycle, and values below five should be used. The width should always be odd for reasons of symmetry (e.g., myVector = [21, 15, 11, 7, 5].
 
 For more information and additional options, see [mkDerivatives ](mkDerivatives)
+
+## 4. Baseline Correction
+### BaselineCorrection
+This function has been discontinued and was used in early versions to correct for baseline drift.
 
 ## REFERENCES 
