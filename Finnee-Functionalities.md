@@ -20,7 +20,7 @@ For more information and additional options, see [Finnee constructor method](Fin
 The key approach of Finnee is to interpolate all MS scans (recorded as profiles) to a common mz axis, denominated the master axis. While scans are still recorded as usual, this enables the easy retrieval of data matrices with the scan number (or time) in the row and m/z values in the column, facilitating data transformation. This function also allows for interpolation of MS scans to a new time axis, allowing the use of a regularly spaced axis. All transformations and most data visualisations in Finnee used interpolated data. This step should always be the first one to be done. 
 
 ### Interpolate2d 
-The function Interpolate2d uses a [bilinear approach](https://en.wikipedia.org/wiki/Bilinear_interpolation).
+The function Interpolate2d uses a [bilinear approach](https://en.wikipedia.org/wiki/Bilinear_interpolation). The function to use in MATLAB is:
 
 > `myFinnee = myFinnee.Interpolate2D(dts, myAxis);`
 
@@ -28,10 +28,11 @@ dts (usually 1) is the dataset number where the MS scans are stored. myAxis is u
 
 For more information and additional options, see [Interpolate2D](Interpolate2D)
 
-## 3. Pseudo enhanced efficiency
+## 3. Pseudo-enhanced peak efficiency
 
 ### mkDerivatives
-The function mkDerivatives is used to generate $d_2^n(\mathrm{LC-HRMS}^1)$
-myFinnee = myFinnee.mkDerivatives(2, 'cycles', [111])
+The function mkDerivatives is used to generate $d_2^n(\mathrm{LC-HRMS}^1)$ datasets. The function to use in MATLAB is
+
+> `myFinnee = myFinnee.mkDerivatives(dts, 'cycles', myVector)`
 
 ## REFERENCES 
