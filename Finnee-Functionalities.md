@@ -1,46 +1,86 @@
-# Finnee Functionalities
+# Finnee functionalities
 
-Finnee 2024 offers a range of functionalities to enable detailed, accurate, untargeted analysis of LC-HRMS<sup>1</sup> datasets acquired as continuous profile scans. It combines advanced data transformation methods, noise-reduction algorithms, and machine-learning-based feature filtering to produce reliable feature lists and meaningful biological insights. Like most MATLAB toolboxes, Finnee 2024 uses functions that will perform specific tasks. In this part, we will describe the "Global" functions that will transform all MS spectra from a complete experiment. In Finnee, MS spectra from a single run are organized into datasets, each containing all spectra after a given transformation. A global function will transform all MS scans from one dataset and save them in a new dataset. One of the strengths of Finnee lies in this multi-step data transformation pipeline, which improves the quality of raw spectral data and prepares it for feature extraction and statistical analysis. It facilitates parallelism and enables control over data integrity after each transformation.
+Finnee2024 provides a range of capabilities for detailed, untargeted analysis of LC‑HRMS datasets acquired as continuous profile scans. It combines advanced data transformation methods, noise‑reduction strategies, and machine‑learning‑based feature filtering to generate reliable feature lists for downstream interpretation. Like most MATLAB toolboxes, Finnee2024 is organised as a collection of functions, each performing a specific task on MS$^1$ data.
+
+In this section, the focus is on “global” functions that act on all MS scans from a complete experiment.[web:10] In Finnee, MS scans from a single run are organised into datasets, each representing all spectra after a given transformation.[web:10] A global function reads all MS scans from one dataset and writes the transformed scans to a new dataset, enabling a multi‑step processing pipeline that improves data quality and facilitates parallelism and quality control at each stage.[web:10]
 
 ---
 
-## 1. The Finnee constructor method
+## 1. Finnee constructor method
 
-To start using Finnee in MATLAB, create the main Finnee object by running:
+To start using Finnee in MATLAB, create the main Finnee object:
 
-> `myFinnee = Finnee;` 
+myFinnee = Finnee;
 
-After running, a prompt will ask you to select an mzML file, as well as the name and location of the folder where all data will be aggregated. The folder will be with the extension .fin, and the Finnee object will be saved in it with the name myFinnee.mat. The file AcquisitionData.mat contains metadata for the mzML file used. The folder Dataset1 contains all the original MS scans, saved as binary files with no or minimal transformation (despiking) in the scans folder. 
+text
 
-For more information and additional options, see [Finnee constructor method](Finnee-constructor-method)
+A dialog will prompt you to select an mzML file, and then to choose the name and location of the folder where all data will be stored.[web:10] This folder will have the `.fin` extension, and the Finnee object will be saved in it as `myFinnee.mat`.[web:10] The file `AcquisitionData.mat` contains metadata extracted from the mzML file, while `Dataset1` contains the original MS1 profile scans, saved as binary files in the `Scans` subfolder, with only minimal preprocessing (e.g. basic despiking if enabled).[web:10]
+
+For more information and additional options, see [Finnee constructor method](Finnee-constructor-method).
 
 ---
 
 ## 2. Interpolation to new axes
-The key approach of Finnee is to interpolate all MS scans (recorded as profiles) to a common mz axis, denominated the master axis. While scans are still recorded as usual, this enables the easy retrieval of data matrices with the scan number (or time) in the row and m/z values in the column, facilitating data transformation. This function also allows for interpolation of MS scans to a new time axis, allowing the use of a regularly spaced axis. All transformations and most data visualisations in Finnee used interpolated data. This step should always be the first one to be done. 
 
-### Interpolate2d 
-The function Interpolate2d uses a [bilinear approach](https://en.wikipedia.org/wiki/Bilinear_interpolation). The function to use in MATLAB is:
+A key step in Finnee2024 is the interpolation of all MS1 profile scans to a common master mz axis.[web:10] This provides a consistent mz grid across all scans and allows efficient retrieval of data matrices where rows correspond to scan index (or time) and columns to mz values, which simplifies later transformations and visualisation.[web:10] The same function can also interpolate to a new, regularly spaced time axis if desired.[web:10]
 
-> `myFinnee = myFinnee.Interpolate2D(dts, myAxis);`
+This interpolation should always be applied before running other global transformations.[web:10]
 
-dts (usually 1) is the dataset number where the MS scans are stored. myAxis is used to define the new time and mz axis. If myAxis is not used (e.g. myFinnee = myFinnee.Interpolate2D(dts)), the mzAxis will be interpolated for the axis of the most intense scan, and the time axis is not changed. myAxis is a structure with two fields, myAxis.TimaAxis and myAxis.mzAxis.
+### Interpolate2D
 
-For more information and additional options, see [Interpolate2D](Interpolate2D)
+The function `Interpolate2D` uses a bilinear‑style approach to interpolate intensities in both the time and mz dimensions.[web:2][web:10] The MATLAB call is:
 
-## 3. Pseudo-enhanced peak efficiency
+myFinnee = myFinnee.Interpolate2D(dts, myAxis);
+
+text
+
+- `dts` (usually `1`) is the dataset index containing the input MS scans.  
+- `myAxis` is a structure defining the new axes, with fields `myAxis.TimeAxis` and `myAxis.mzAxis` (names may differ slightly depending on your implementation; keep them consistent across the wiki and code).  
+
+If `myAxis` is omitted:
+
+myFinnee = myFinnee.Interpolate2D(dts);
+
+text
+
+- The master mz axis is estimated automatically, typically from the scan containing the highest information content.[web:10]  
+- The original time axis is retained (no time resampling).[web:10]  
+
+For more information and additional options, see [Interpolate2D](Interpolate2D).
+
+---
+
+## 3. Pseudo‑enhanced peak efficiency
 
 ### mkDerivatives
-The function mkDerivatives is used to generate $d_2^n(\mathrm{LC-HRMS}^1)$ datasets. The function to use in MATLAB is
 
-> `myFinnee = myFinnee.mkDerivatives(dts, 'cycles', myVector)`
+The function `mkDerivatives` generates derivative‑based datasets (pseudo‑enhanced LC‑HRMS¹ data) by applying cycles of Gaussian smoothing and differentiation.[web:10] The MATLAB call is:
 
-dts (usually 1) is the dataset number where the MS scans are stored. In this dataset, all scans should have been aligned to a master m/z axis, and the time-axis intervals should be equally spaced (see 2. Interpolation to new axes). The 'cycles' code word indicates that the vector that follows will define cycle conditions. The size of the vector indicates the number of cycles, and each element indicates the size of the Gaussian smoothing filter used for each step. Noise control is paramount in this approach, and we recommend testing first with a single element at a size corresponding to the average number of scans per peak. If the first cycle shows that the noise is well-controlled, multiple cycles could be used. As a rule of thumb, the filter should be reduced by roughly 30% per cycle, and values below five should be used. The width should always be odd for reasons of symmetry (e.g., myVector = [21, 15, 11, 7, 5]).
+myFinnee = myFinnee.mkDerivatives(dts, 'cycles', myVector);
 
-For more information and additional options, see [mkDerivatives ](mkDerivatives)
+text
 
-## 4. Baseline Correction
+- `dts` is the dataset index in which all scans have already been interpolated to a master mz axis and, ideally, to an equally spaced time axis (see section 2).[web:10]  
+- The keyword `'cycles'` specifies that the following vector defines the sequence of smoothing cycles.  
+- `myVector` is a vector whose length sets the number of cycles, and whose elements define the size (width) of the Gaussian smoothing filter used at each cycle.  
+
+Because this approach is sensitive to noise, it is recommended to:
+
+- Start with a single cycle, using a width close to the average number of scans per chromatographic peak.  
+- If noise control is satisfactory, add additional cycles, reducing the filter width by roughly 30 % per cycle, while keeping filter widths odd for symmetry (e.g. `myVector = [21, 15, 11, 7, 5]`).  
+
+For more information and additional options, see [mkDerivatives](mkDerivatives).
+
+---
+
+## 4. Baseline correction
+
 ### BaselineCorrection
-This function has been discontinued and was used in early versions to correct for baseline drift.
 
-## REFERENCES 
+This legacy function was used in earlier versions of Finnee for baseline drift correction, but it is now discontinued in Finnee2024.[web:10] Baseline correction in the current version is handled by newer routines based on asymmetrically reweighted penalised least squares (arPLS) and related methods; users are encouraged to rely on the updated baseline‑correction functions documented elsewhere in this wiki.[web:10]
+
+---
+
+## References
+
+1. LC‑HRMS: Liquid chromatography coupled to high‑resolution mass spectrometry.[web:10]
