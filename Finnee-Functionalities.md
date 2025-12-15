@@ -10,7 +10,7 @@ In this section, the focus is on “global” functions that act on all MS scans
 
 To start using Finnee in MATLAB, create the main Finnee object:
 
-> ´myFinnee = Finnee;´
+> myFinnee = Finnee;
 
 
 A dialog will prompt you to select an mzML file, and then to choose the name and location of the folder where all data will be stored.[web:10] This folder will have the `.fin` extension, and the Finnee object will be saved in it as `myFinnee.mat`.[web:10] The file `AcquisitionData.mat` contains metadata extracted from the mzML file, while `Dataset1` contains the original MS1 profile scans, saved as binary files in the `Scans` subfolder, with only minimal preprocessing (e.g. basic despiking if enabled).[web:10]
