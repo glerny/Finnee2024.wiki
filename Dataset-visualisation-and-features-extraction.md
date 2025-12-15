@@ -55,9 +55,11 @@ the command ´myFinnee.getProfile(dts, '?')´ give a list of the profile already
 Usage example:
 
 > % Total ion profile for dataset 2
+
 > prf = myFinnee.getProfile(2, 'Total_Ions_Profile');
 
 > % Visualise
+
 > prf.plot();
 
 Internally, `getProfile`:
@@ -75,12 +77,15 @@ Internally, `getProfile`:
 Typical usage:
 
 > % Build an extracted profile between 305.01–305.02 m/z over the full time range
+
 > prf = myFinnee.mkProfile(2, [305.01–305.02], [0 inf]);
 
 > % Zoomed profile around a chromatographic region
+
 > prf_zoom = myFinnee.mkProfile(2, [305.01–305.02], [5 10]);
 
 > % Visualise
+
 > prf.plot();
 
 **mkProfile only works for datasets where scan are interpolated to a master mz axis**
@@ -107,6 +112,7 @@ Once a `Profile` object is available (from `getProfile`, `mkProfile`, or constru
   - A context‑menu entry **ExportObj**, which exports the current `Profile` object as `currentTrace` in the MATLAB base workspace for further manipulation.[file:92][file:98]  
 
 > prf.plot; % Interactive profile plot
+
 > % In the figure, right‑click → ExportObj → variable 'currentTrace' in base workspace
 
 - **Accessing raw profile data**
@@ -114,7 +120,9 @@ Once a `Profile` object is available (from `getProfile`, `mkProfile`, or constru
 The underlying data are stored in `prf.Data` as a two‑column matrix, and metadata in `prf.AxisX`, `prf.AxisY`, and `prf.AditionalInformation`.
 
 > xy = prf.Data; % [x, y] matrix
+
 > xLabel = prf.AxisX.Label;
+
 > yLabel = prf.AxisY.Label;
 
 
@@ -123,6 +131,7 @@ The underlying data are stored in `prf.Data` as a two‑column matrix, and metad
 Profile objects (or any structure with a `.Data` field containing `[x, y]`) can be passed to `analyzeMe` for baseline correction, noise estimation, and peak detection
 
 > ptsPerPeak = 20; % Approximate points per peak
+
 > Result = analyzeMe(prf, ptsPerPeak, 'S2N', 10, 'display', 'on');
 
 `analyzeMe` returns:
@@ -135,41 +144,41 @@ Together, `getProfile`, `mkProfile`, `Profile.plot`, and `analyzeMe` provide a c
 
 ### 3. Visualising spectra
 
-While `Profile` objects are used for 1D traces (e.g. chromatograms, TIP, BPP), the `Spectrum` class represents 1D MS spectra (intensity as a function of m/z) with full axis metadata and plotting/processing capabilities.[file:96][file:97] Spectra are typically derived from individual scans (via `getScan`), from spectrum‑level summaries stored in `Spectra.dat`, or from user‑defined time and m/z windows using helper methods of the `Finnee` object.[file:94]
+While `Profile` objects are used for 1D traces (e.g. chromatograms, TIP, BPP), the `Spectrum` class represents 1D MS spectra (intensity as a function of m/z) with full axis metadata and plotting/processing capabilities. Spectra are typically derived from individual scans (via `getScan`), from spectrum‑level summaries stored in `Spectra.dat`, or from user‑defined time and m/z windows using helper methods of the `Finnee` object.
 
-In Finnee, a `Spectrum` is a MATLAB class that stores the x‑ and y‑axis metadata (labels, units, formatting), the underlying data matrix \([m/z, intensity]\), and additional information needed to display and export the spectrum.[file:96]
+In Finnee, a `Spectrum` is a MATLAB class that stores the x‑ and y‑axis metadata (labels, units, formatting), the underlying data matrix \([m/z, intensity]\), and additional information needed to display and export the spectrum.
 
 Concretely, the `Spectrum` class:
 
-- Encapsulates a spectrum with properties `Title`, `FigureTitle`, `TraceType`, `AxisX`, `AxisY`, `Data`, `AditionalInformation`, and `Precision`.[file:96]  
-- Provides a constructor `Spectrum(infoTrc, data2write)` that builds a spectrum from axis/trace metadata (`infoTrc`) and a data matrix, defaulting to an empty `'EMP'` trace when no data are provided or when `data2write` is empty.[file:96]  
-- Exposes a dependent property `InfoTrc` to recover the original trace description (axes, labels, path to the Finnee file, storage location, additional parameters, and precision) when needed for further processing or plotting.[file:96]  
+- Encapsulates a spectrum with properties `Title`, `FigureTitle`, `TraceType`, `AxisX`, `AxisY`, `Data`, `AditionalInformation`, and `Precision`.
+- Provides a constructor `Spectrum(infoTrc, data2write)` that builds a spectrum from axis/trace metadata (`infoTrc`) and a data matrix, defaulting to an empty `'EMP'` trace when no data are provided or when `data2write` is empty.
+- Exposes a dependent property `InfoTrc` to recover the original trace description (axes, labels, path to the Finnee file, storage location, additional parameters, and precision) when needed for further processing or plotting.
 
 ---
 
 #### 3.1. `getSpectrum(dts, type)`
 
-`getSpectrum` (method of the `Finnee` object) returns predefined spectra for a given dataset `dts`, based on spectrum‑level summaries stored in `Spectra.dat` and described in `infoDataset.Spectra`.[file:94] Typical values for `type` correspond to:
+`getSpectrum` (method of the `Finnee` object) returns predefined spectra for a given dataset `dts`, based on spectrum‑level summaries stored in `Spectra.dat` and described in `infoDataset.Spectra`. **The getSpectrum only exists when scans have been interpolated to a common mz axis.** Typical values for `type` correspond to:
 
-- `'TIS'` – Total Intensity Spectrum: sum of intensities over all scans for each m/z.  
-- `'BIS'` – Base Intensity Spectrum: maximum intensity over all scans for each m/z.  
-- Other dataset‑specific spectra derived from the `Spectra` table.[file:94]  
+- `'Total_Intensity_Spectrum'` – Total Intensity Spectrum: sum of intensities over all scans for each m/z.  
+- `'Base_Intensity_Spectrum '` – Base Intensity Spectrum: maximum intensity over all scans for each m/z.  
+- `'Average_Intensity '` – Mean Intensity Spectrum: maximum intensity over all scans for each m/z.  
 
 Conceptually, `getSpectrum`:
-
-- Loads `infoDataset.mat` and `Spectra.dat` for dataset `dts`, and converts the binary `Spectra` matrix into a MATLAB table with named columns (including the `"m/z axis"` column).[file:94]  
+- Loads `infoDataset.mat` and `Spectra.dat` for dataset `dts`, and converts the binary `Spectra` matrix into a MATLAB table with named columns (including the `"m/z axis"` column).
 - Selects the appropriate column(s) according to `type` (e.g. TIS or BIS) and builds a two‑column `[m/z, intensity]` matrix.  
-- Creates a `Spectrum` object with axis labels and units inherited from the dataset label structure (`infoDataset.Label.AxisY` and `infoDataset.Label.AxisZ`).[file:94][file:96]  
+- Creates a `Spectrum` object with axis labels and units inherited from the dataset label structure (`infoDataset.Label.AxisY` and `infoDataset.Label.AxisZ`).
 
 Example usage:
 
-% Total intensity spectrum for dataset 2
-sp = myFinnee.getSpectrum(2, 'TIS');
+> % Total intensity spectrum for dataset 2
 
-% Visualise
-sp.plot();
+> sp = myFinnee.getSpectrum(2, 'Total_Intensity_Spectrum');
 
-text
+> % Visualise
+
+> sp.plot;
+
 
 This provides a quick way to inspect global spectral patterns and identify m/z ranges of interest before more targeted processing.
 
@@ -177,7 +186,7 @@ This provides a quick way to inspect global spectral patterns and identify m/z r
 
 #### 3.2. `mkSpectrum(dts, [mz_start mz_end], [time_start time_end])`
 
-`mkSpectrum` creates an averaged spectrum over a user‑defined time window `TmLim = [time_start, time_end]` and m/z range `mzInt = [mz_start, mz_end]` within dataset `dts`.[file:94] It relies on the existence of a master mz axis for the dataset and on the per‑scan binary files in `Scans/`.[file:94]
+`mkSpectrum` creates an averaged spectrum over a user‑defined time window `TmLim = [time_start, time_end]` and m/z range `mzInt = [mz_start, mz_end]` within dataset `dts`. It relies on the existence of a master mz axis for the dataset and on the per‑scan binary files in `Scans/`.
 
 Internally, `mkSpectrum`:
 
@@ -188,38 +197,43 @@ Internally, `mkSpectrum`:
 
 Typical usage:
 
-% Average spectrum between 5 and 10 minutes over the full m/z range
-sp = myFinnee.mkSpectrum(1, [0 inf], [5 10]);
+> % Average spectrum between 5 and 10 minutes over the full m/z range
 
-% Average spectrum between 300–500 m/z over the full time range
-sp_mz = myFinnee.mkSpectrum(1, [300 500], [0 inf]);
+> sp = myFinnee.mkSpectrum(1, [0 inf], [5 10]);
 
-% Visualise
-sp.plot();
+> % Average spectrum between 300–500 m/z over the full time range
 
-text
+> sp_mz = myFinnee.mkSpectrum(1, [300 500], [0 inf]);
 
-The spectrum title records the dataset index and time window, making it easy to trace where the spectrum comes from when exporting or saving the object.[file:94]
+> % Visualise
+
+> sp.plot();
+
+The spectrum title records the dataset index and time window, making it easy to trace where the spectrum comes from when exporting or saving the object.
 
 ---
 
 #### 3.3. Building spectra directly from scans
 
-In addition to `getSpectrum` and `mkSpectrum`, spectra can be constructed directly from individual scans returned by `getScan`.[file:93][file:96]
+In addition to `getSpectrum` and `mkSpectrum`, spectra can be constructed directly from individual scans returned by `getScan`.
 
-scan = myFinnee.getScan(dts, scanNbr); % scan.XY = [m/z, intensity]
+> scan = myFinnee.getScan(dts, scanNbr); % scan.XY = [m/z, intensity]
 
-infoTrc.Title = sprintf('Scan %d – dataset %d', scan.Index, dts);
-infoTrc.FT = myFinnee.FileID;
-infoTrc.TT = 'MS1';
-infoTrc.AxisX = struct('Label','m/z','Unit','Da','fo','%0.4f');
-infoTrc.AxisY = struct('Label','Intensity','Unit','a.u.','fo','%0.2f');
-infoTrc.AdiPrm = struct();
+> infoTrc.Title = sprintf('Scan %d – dataset %d', scan.Index, dts);
 
-sp = Spectrum(infoTrc, scan.XY);
-sp.plot();
+> infoTrc.FT = myFinnee.FileID;
 
-text
+> infoTrc.TT = 'MS1';
+
+> infoTrc.AxisX = struct('Label','m/z','Unit','Da','fo','%0.4f');
+
+> infoTrc.AxisY = struct('Label','Intensity','Unit','a.u.','fo','%0.2f');
+
+> infoTrc.AdiPrm = struct();
+
+> sp = Spectrum(infoTrc, scan.XY);
+
+> sp.plot();
 
 This pattern is useful for inspecting specific time points or validating individual scans involved in ROIs or features.
 
@@ -230,12 +244,11 @@ This pattern is useful for inspecting specific time points or validating individ
 The `plot` method of `Spectrum` opens an interactive figure with:
 
 - Data cursor support, displaying m/z and intensity using formatting defined by `AxisX.fo` and `AxisY.fo`.[file:97]  
-- A context‑menu entry **ExportObj**, which exports the current `Spectrum` object as `currentTrace` in the MATLAB base workspace for further manipulation.[file:97]  
+- A context‑menu entry **ExportObj**, which exports the current `Spectrum` object as `currentTrace` in the MATLAB base workspace for further manipulation.  
 
-sp.plot(); % Interactive spectrum plot
-% Right‑click → ExportObj → 'currentTrace' in base workspace
+> sp.plot; % Interactive spectrum plot
 
-text
+>>> % Right‑click → ExportObj → 'currentTrace' in base workspace
 
 This interactivity makes it straightforward to explore isotopic patterns, adducts, and overlapping peaks, then hand off the selected spectrum to other MATLAB tools.
 
@@ -245,9 +258,7 @@ This interactivity makes it straightforward to explore isotopic patterns, adduct
 
 The `mkCentroid` function operates on a `Spectrum` object to produce a centroided version of the MS¹ spectrum based on local maxima.[file:99] It searches for maxima within a sliding window in the `[m/z, intensity]` data and returns the centroid positions and intensities.
 
-MScentroid = mkCentroid(sp, wdw);
-
-text
+> MScentroid = mkCentroid(sp, wdw);
 
 - `sp` is a `Spectrum` object; `sp.Data` must contain the profile spectrum as `[m/z, intensity]`.  
 - `wdw` is the half‑window size used for `LocalMaxima` (default `2` if omitted).[file:99]  
