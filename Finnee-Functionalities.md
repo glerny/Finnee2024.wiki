@@ -1,6 +1,6 @@
 # Finnee functionalities
 
-Finnee2024 provides a range of capabilities for detailed, untargeted analysis of LC‑HRMS datasets acquired as continuous profile scans. It combines advanced data transformation methods, noise‑reduction strategies, and machine‑learning‑based feature filtering to generate reliable feature lists for downstream interpretation. Like most MATLAB toolboxes, Finnee2024 is organised as a collection of functions, each performing a specific task on MS$^1$ data.
+Finnee2024 provides a range of capabilities for detailed, untargeted analysis of LC‑HRMS datasets acquired as continuous profile scans. It combines advanced data transformation methods, noise‑reduction strategies, and machine‑learning‑based feature filtering to generate reliable feature lists for downstream interpretation. Like most MATLAB toolboxes, Finnee2024 is organised as a collection of functions, each performing a specific task on MS{^1} data.
 
 In this section, the focus is on “global” functions that act on all MS scans from a complete experiment.[web:10] In Finnee, MS scans from a single run are organised into datasets, each representing all spectra after a given transformation.[web:10] A global function reads all MS scans from one dataset and writes the transformed scans to a new dataset, enabling a multi‑step processing pipeline that improves data quality and facilitates parallelism and quality control at each stage.[web:10]
 
