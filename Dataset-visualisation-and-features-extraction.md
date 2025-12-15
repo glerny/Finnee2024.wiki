@@ -248,7 +248,7 @@ The `plot` method of `Spectrum` opens an interactive figure with:
 
 > sp.plot; % Interactive spectrum plot
 
->>> % Right‑click → ExportObj → 'currentTrace' in base workspace
+> % Right‑click → ExportObj → 'currentTrace' in base workspace
 
 This interactivity makes it straightforward to explore isotopic patterns, adducts, and overlapping peaks, then hand off the selected spectrum to other MATLAB tools.
 
