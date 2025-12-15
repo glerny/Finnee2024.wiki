@@ -9,6 +9,7 @@ Finnee2024 provides dedicated classes and functions to visualise MS¹ data at di
 Individual MS¹ scans are read from a given dataset with the `getScan` method of the `Finnee` object.[file:93] The method loads scan‑level metadata (time, base peak, total ion current) from `Profiles.dat` and the corresponding profile spectrum from the binary `Scan#N.dat` file.[file:93]
 
 > scan = myFinnee.getScan(dts, scanNbr); % Read scan 'scanNbr' from dataset 'dts'
+
 > xy = scan.XY; % [m/z, intensity] matrix
 
 The returned `scan` structure typically contains fields such as:
