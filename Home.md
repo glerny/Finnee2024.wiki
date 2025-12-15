@@ -35,12 +35,6 @@ Finnee 2024 is designed to improve data processing and analysis, particularly fo
 - [Collaborators, References and Downloads](References)                                    
   External links, downloads, and citations.
 
-## Functions in detail
-- [Finnee constructor method](Finnee-constructor-method)
-
-For more information, visit our [GitHub Repository](https://github.com/) and explore the source code, issues, and community discussions.
-
----
 
 *This wiki has been created with the assistance of Perplexity Pro.*
 
