@@ -83,4 +83,4 @@ This legacy function was used in earlier versions of Finnee for baseline drift c
 
 ## References
 
-1. 1. Erny G. Finnee 2024 – a Matlab toolbox for untargeted analysis of LC-HRMS datasets with MS1 scans acquired as continuous scans. [ChemRxiv. 2024; doi:10.26434/chemrxiv-2024-1zk33](https://chemrxiv.org/engage/chemrxiv/article-details/662bd5fb21291e5d1dcc6568) This content is a preprint and has not been peer-reviewed.
+1. 1. Erny G. Finnee 2024 – a Matlab toolbox for untargeted analysis of LC-HRMS datasets with MS1 scans acquired as continuous scans. [ChemRxiv. 2024; doi:10.26434/chemrxiv-2024-1zk33](https://chemrxiv.org/engage/chemrxiv/article-details/662bd5fb21291e5d1dcc6568){:target="_blank"} This content is a preprint and has not been peer-reviewed.
