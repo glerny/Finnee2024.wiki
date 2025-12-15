@@ -1,6 +1,6 @@
 ## Dataset visualisation and feature extraction
 
-Finnee2024 provides dedicated classes and functions to visualise MS¹ data at different stages of the workflow, from individual scans and profiles to regions of interest (ROIs) and their associated peaks.[file:94][file:95] Visual inspection is tightly integrated with feature extraction so that profiles, spectra, ROIs, and peak lists can be explored interactively in MATLAB.[file:91][file:98]
+Finnee2024 provides dedicated classes and functions to visualise MS¹ data at different stages of the workflow, from individual scans and profiles to regions of interest (ROIs) and their associated peaks.[file:94][file:95] Visual inspection is tightly integrated with feature extraction so that profiles, spectra, ROIs, and peak lists can be explored interactively in MATLAB.
 
 ---
 
@@ -8,10 +8,8 @@ Finnee2024 provides dedicated classes and functions to visualise MS¹ data at di
 
 Individual MS¹ scans are read from a given dataset with the `getScan` method of the `Finnee` object.[file:93] The method loads scan‑level metadata (time, base peak, total ion current) from `Profiles.dat` and the corresponding profile spectrum from the binary `Scan#N.dat` file.[file:93]
 
-scan = myFinnee.getScan(dts, scanNbr); % Read scan 'scanNbr' from dataset 'dts'
-xy = scan.XY; % [m/z, intensity] matrix
-
-text
+> scan = myFinnee.getScan(dts, scanNbr); % Read scan 'scanNbr' from dataset 'dts'
+> xy = scan.XY; % [m/z, intensity] matrix
 
 The returned `scan` structure typically contains fields such as:
 
@@ -20,82 +18,77 @@ The returned `scan` structure typically contains fields such as:
 - `scan.BP` / `scan.TI`: base peak and total ion profile values for that scan.  
 - `scan.XY`: two‑column matrix `[m/z, intensity]` representing the MS¹ spectrum.[file:93]  
 
-This spectrum can then be wrapped in a `Spectrum` object and plotted (see below) or used directly for custom processing.[file:96][file:97]
+This spectrum can then be wrapped in a `Spectrum` object and plotted (see below) or used directly for custom processing.
 
 ---
 
 ### 2. Visualising profiles
 
-In Finnee, a `Profile` is a MATLAB class that represents and plots a 2D trace, such as a chromatogram, electropherogram, or any other intensity‑versus‑axis signal.[file:98] It stores the x‑ and y‑axis metadata (labels, units, formatting), the underlying data matrix \([x, y]\), and additional information needed to display and export the trace.[file:98]
+In Finnee, a `Profile` is a MATLAB class that represents and plots a 2D trace, such as a chromatogram, electropherogram, or any other intensity‑versus‑axis signal.[file:98] It stores the x‑ and y‑axis metadata (labels, units, formatting), the underlying data matrix \([x, y]\), and additional information needed to display and export the trace.
 
 Concretely, the `Profile` class:
 
 - Encapsulates a trace with properties `Title`, `FigureTitle`, `TraceType`, `AxisX`, `AxisY`, `Precision`, `Data`, and `AditionalInformation`.[file:98]  
-- Provides a constructor `Profile(infoTrc, data2write)` that builds a profile from axis/trace metadata (`infoTrc`) and a data matrix, defaulting to an empty `'EMP'` trace when no data are provided or when `data2write` is empty.[file:98]  
-- Exposes a dependent property `InfoTrc` to recover the original trace description (axes, labels, path to Finnee file, storage location, additional parameters, and precision) when needed for further processing or plotting.[file:98]  
+- Provides a constructor `Profile(infoTrc, data2write)` that builds a profile from axis/trace metadata (`infoTrc`) and a data matrix, defaulting to an empty `'EMP'` trace when no data are provided or when `data2write` is empty. 
+- Exposes a dependent property `InfoTrc` to recover the original trace description (axes, labels, path to Finnee file, storage location, additional parameters, and precision) when needed for further processing or plotting.
 
 Profiles are either created and stored when generating new datasets (e.g. TIP/BPP) or can be constructed on demand from any dataset.[file:94] They can be obtained using the function:
 
-prf = myFinnee.getProfile(dts, type);
+> prf = myFinnee.getProfile(dts, type);
 
-text
+or built from arbitrary regions in the time–m/z space using:
 
-or built from arbitrary regions in the time–m/z plane using:
-
-prf = myFinnee.mkProfile(dts, [mz_start mz_end], [time_start time_end]);
-
-text
+> prf = myFinnee.mkProfile(dts, [mz_start mz_end], [time_start time_end]);
 
 ---
 
 #### 2.1. `getProfile(dts, type)`
 
-`getProfile` returns predefined profiles for a given dataset `dts`, based on summary information stored in `infoDataset.mat` and `Profiles.dat`.[file:94] Typical values for `type` correspond to common profiles such as:
+`getProfile` returns predefined profiles for a given dataset `dts`, based on summary information stored in `infoDataset.mat` and `Profiles.dat`. Typical values for `type` correspond to common profiles such as: 
 
-- `'TIP'` – Total Ion Profile (signal summed over all m/z for each scan).  
-- `'BPP'` – Base Peak Profile (maximum intensity over all m/z for each scan).  
-- Instrument‑specific or user‑defined profiles derived from columns in `Profiles.dat` (for example injection time or other global scan descriptors).[file:94]  
+- `'Total_Ions_Profile '` – TIP (signal summed over all m/z for each scan).  
+- `'Base_Peak_Profile '` – BPP (maximum intensity over all m/z for each scan).  
+- Instrument‑specific or user‑defined profiles derived from columns in `Profiles.dat` 
+the command ´myFinnee.getProfile(dts, '?')´ give a list of the profile already stored in the dataset
 
 Usage example:
 
-% Total ion profile for dataset 2
-prf = myFinnee.getProfile(2, 'TIP');
+> % Total ion profile for dataset 2
+> prf = myFinnee.getProfile(2, 'Total_Ions_Profile');
 
-% Visualise
-prf.plot();
-
-text
+> % Visualise
+> prf.plot();
 
 Internally, `getProfile`:
 
-- Reads `infoDataset.Profiles` descriptors (column names, units, formatting) and the corresponding numeric matrix from `Profiles.dat`.[file:94]  
+- Reads `infoDataset.Profiles` descriptors (column names, units, formatting) and the corresponding numeric matrix from `Profiles.dat`.
 - Builds a two‑column matrix `[x, y]`, where `x` is typically `Scan_Time` and `y` is the selected profile (TIP, BPP, etc.).  
-- Constructs a `Profile` object with properly labelled axes and returns it.[file:94][file:98]  
+- Constructs a `Profile` object with properly labelled axes and returns it.
 
 ---
 
 #### 2.2. `mkProfile(dts, [mz_start mz_end], [time_start time_end])`
 
-`mkProfile` creates a custom profile by integrating MS¹ signal over a user‑defined m/z and time window within dataset `dts`.[file:94][file:95] This is useful to inspect targeted regions, validate ROIs, or derive extracted ion profiles not pre‑stored in `Profiles.dat`.
+`mkProfile` creates a custom profile by integrating MS¹ signal over a user‑defined m/z and time window within dataset `dts`. This is useful to inspect targeted regions, validate ROIs, or derive extracted ion profiles not pre‑stored in `Profiles.dat`.
 
 Typical usage:
 
-% Build an extracted profile between 300–305 m/z over the full time range
-prf = myFinnee.mkProfile(1, [300 305], [0 inf]);
+> % Build an extracted profile between 305.01–305.02 m/z over the full time range
+> prf = myFinnee.mkProfile(2, [305.01–305.02], [0 inf]);
 
-% Zoomed profile around a chromatographic region
-prf_zoom = myFinnee.mkProfile(1, [300 305], [5 10]);
+> % Zoomed profile around a chromatographic region
+> prf_zoom = myFinnee.mkProfile(2, [305.01–305.02], [5 10]);
 
-% Visualise
-prf.plot();
+> % Visualise
+> prf.plot();
 
-text
+**mkProfile only works for datasets where scan are interpolated to a master mz axis**
 
 Conceptually, `mkProfile`:
 
 - Identifies scans whose acquisition times fall in `[time_start, time_end]`.  
-- For each selected scan, reads the corresponding `Scan#N.dat`, restricts to m/z in `[mz_start, mz_end]`, and summarises intensities (e.g. sum or max, depending on implementation).  
-- Builds a `[time, intensity]` matrix and wraps it into a `Profile` object with appropriate axis labels and units.[file:94][file:95][file:98]  
+- For each selected scan, reads the corresponding `Scan#N.dat`, restricts to m/z in `[mz_start, mz_end]`, and summarises intensities (e.g. sum and max).  
+- Builds a `[time, intensity]` matrix and wraps it into a `Profile` object with appropriate axis labels and units.
 
 This function provides a bridge between the 2D time–m/z data and 1D traces suitable for detailed visual inspection and peak analysis.
 
@@ -112,37 +105,32 @@ Once a `Profile` object is available (from `getProfile`, `mkProfile`, or constru
   - Data cursor support (displaying x and y with appropriate formats defined by `AxisX.fo` and `AxisY.fo`).  
   - A context‑menu entry **ExportObj**, which exports the current `Profile` object as `currentTrace` in the MATLAB base workspace for further manipulation.[file:92][file:98]  
 
-prf.plot(); % Interactive profile plot
-% In the figure, right‑click → ExportObj → variable 'currentTrace' in base workspace
-
-text
+> prf.plot; % Interactive profile plot
+> % In the figure, right‑click → ExportObj → variable 'currentTrace' in base workspace
 
 - **Accessing raw profile data**
 
-The underlying data are stored in `prf.Data` as a two‑column matrix, and metadata in `prf.AxisX`, `prf.AxisY`, and `prf.AditionalInformation`.[file:98]
+The underlying data are stored in `prf.Data` as a two‑column matrix, and metadata in `prf.AxisX`, `prf.AxisY`, and `prf.AditionalInformation`.
 
-xy = prf.Data; % [x, y] matrix
-xLabel = prf.AxisX.Label;
-yLabel = prf.AxisY.Label;
+> xy = prf.Data; % [x, y] matrix
+> xLabel = prf.AxisX.Label;
+> yLabel = prf.AxisY.Label;
 
-text
 
 - **Peak‑level analysis with `analyzeMe`**
 
-Profile objects (or any structure with a `.Data` field containing `[x, y]`) can be passed to `analyzeMe` for baseline correction, noise estimation, and peak detection.[file:91]
+Profile objects (or any structure with a `.Data` field containing `[x, y]`) can be passed to `analyzeMe` for baseline correction, noise estimation, and peak detection
 
-ptsPerPeak = 20; % Approximate points per peak
-Result = analyzeMe(prf, ptsPerPeak, 'S2N', 10, 'display', 'on');
-
-text
+> ptsPerPeak = 20; % Approximate points per peak
+> Result = analyzeMe(prf, ptsPerPeak, 'S2N', 10, 'display', 'on');
 
 `analyzeMe` returns:
 
-- `Result.SpikeNoise`: an estimate of spike noise from very short non‑zero segments.[file:91]  
-- `Result.Part{ii}`: baseline‑corrected and smoothed profile segments with local noise estimates.[file:91]  
-- `Result.Peaks`: a table describing detected peaks (apex time, max intensity, start/end times, chromatographic moments M0–M3), enabling numerical characterisation of features in the profile.[file:91]  
+- `Result.SpikeNoise`: an estimate of spike noise from very short non‑zero segments.  
+- `Result.Part{ii}`: baseline‑corrected and smoothed profile segments with local noise estimates.
+- `Result.Peaks`: a table describing detected peaks (apex time, max intensity, start/end times, chromatographic moments M0–M3), enabling numerical characterisation of features in the profile.
 
-Together, `getProfile`, `mkProfile`, `Profile.plot`, and `analyzeMe` provide a complete pathway from global dataset information to detailed, profile‑level visualisation and quantitative peak extraction.[file:91][file:94][file:98]
+Together, `getProfile`, `mkProfile`, `Profile.plot`, and `analyzeMe` provide a complete pathway from global dataset information to detailed, profile‑level visualisation and quantitative peak extraction.
 
 ### 3. Visualising spectra
 
@@ -265,15 +253,3 @@ text
 - `MScentroid` is an array of centroided peaks (m/z and intensity) as returned by `LocalMaxima`.[file:99]  
 
 This function is useful when profile data need to be converted to a centroid‑like representation for comparison with other tools or for exporting peak lists.
-
----
-
-#### 3.6. Linking spectra to ROIs and features
-
-In the ROI extraction workflow (`getROIs`), spectra are repeatedly reconstructed from scan‑level data for selected m/z intervals and time windows.[file:95] These ROI‑specific spectra can be visualised and processed as follows:
-
-1. Use `mkSpectrum` to obtain an averaged spectrum over the ROI time window and m/z limits, or reconstruct scan‑level spectra with `getScan` and combine them manually.[file:94][file:95]  
-2. Wrap the resulting data into `Spectrum` objects and call `plot` for interactive inspection.  
-3. Optionally apply `mkCentroid` to obtain centroided peak lists within the ROI.[file:99]  
-
-In combination with the profile‑level tools (`Profile`, `getProfile`, `mkProfile`, `analyzeMe`), the `Spectrum` class, `getSpectrum`, `mkSpectrum`, and `mkCentroid` provide a complete spectral toolkit for exploring and validating features identified by Finnee2024.[file:91][file:94][file:96][file:99]
