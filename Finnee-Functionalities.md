@@ -21,29 +21,23 @@ For more information and additional options, see [Finnee constructor method](Fin
 
 ## 2. Interpolation to new axes
 
-A key step in Finnee2024 is the interpolation of all MS1 profile scans to a common master mz axis.[web:10] This provides a consistent mz grid across all scans and allows efficient retrieval of data matrices where rows correspond to scan index (or time) and columns to mz values, which simplifies later transformations and visualisation.[web:10] The same function can also interpolate to a new, regularly spaced time axis if desired.[web:10]
-
-This interpolation should always be applied before running other global transformations.[web:10]
+A key step in Finnee2024 is the interpolation of all MS<sup>1</sup> profile scans to a common master mz axis. This provides a consistent mz grid across all scans and enables efficient retrieval of data matrices, where rows correspond to scan indices (or time) and columns to mz values, simplifying subsequent transformations and visualisation. The same function can also interpolate to a new, regularly spaced time axis if desired. This transformation should always be applied before running any other global transformations or data visualisations.
 
 ### Interpolate2D
 
-The function `Interpolate2D` uses a bilinear‑style approach to interpolate intensities in both the time and mz dimensions.[web:2][web:10] The MATLAB call is:
+The function `Interpolate2D` uses a bilinear‑style approach to interpolate intensities in both the time and mz dimensions. The MATLAB call is:
 
-myFinnee = myFinnee.Interpolate2D(dts, myAxis);
-
-text
+> myFinnee = myFinnee.Interpolate2D(dts, myAxis);
 
 - `dts` (usually `1`) is the dataset index containing the input MS scans.  
-- `myAxis` is a structure defining the new axes, with fields `myAxis.TimeAxis` and `myAxis.mzAxis` (names may differ slightly depending on your implementation; keep them consistent across the wiki and code).  
+- `myAxis` is a structure defining the new axes, with fields `myAxis.TimeAxis` and `myAxis.mzAxis` 
 
 If `myAxis` is omitted:
 
-myFinnee = myFinnee.Interpolate2D(dts);
-
-text
+> myFinnee = myFinnee.Interpolate2D(dts);
 
 - The master mz axis is estimated automatically, typically from the scan containing the highest information content.[web:10]  
-- The original time axis is retained (no time resampling).[web:10]  
+- The original time axis is retained (no time resampling). 
 
 For more information and additional options, see [Interpolate2D](Interpolate2D).
 
@@ -53,13 +47,12 @@ For more information and additional options, see [Interpolate2D](Interpolate2D).
 
 ### mkDerivatives
 
-The function `mkDerivatives` generates derivative‑based datasets (pseudo‑enhanced LC‑HRMS¹ data) by applying cycles of Gaussian smoothing and differentiation.[web:10] The MATLAB call is:
+The function `mkDerivatives` generates derivative‑based datasets (pseudo‑enhanced LC‑HRMS¹ data) by applying cycles of Gaussian smoothing and differentiation. The MATLAB call is:
 
-myFinnee = myFinnee.mkDerivatives(dts, 'cycles', myVector);
+> myFinnee = myFinnee.mkDerivatives(dts, 'cycles', myVector);
 
-text
 
-- `dts` is the dataset index in which all scans have already been interpolated to a master mz axis and, ideally, to an equally spaced time axis (see section 2).[web:10]  
+- `dts` is the dataset index in which all scans have already been interpolated to a master mz axis and, ideally, to an equally spaced time axis (see section 2). 
 - The keyword `'cycles'` specifies that the following vector defines the sequence of smoothing cycles.  
 - `myVector` is a vector whose length sets the number of cycles, and whose elements define the size (width) of the Gaussian smoothing filter used at each cycle.  
 
@@ -76,10 +69,12 @@ For more information and additional options, see [mkDerivatives](mkDerivatives).
 
 ### BaselineCorrection
 
-This legacy function was used in earlier versions of Finnee for baseline drift correction, but it is now discontinued in Finnee2024.[web:10] Baseline correction in the current version is handled by newer routines based on asymmetrically reweighted penalised least squares (arPLS) and related methods; users are encouraged to rely on the updated baseline‑correction functions documented elsewhere in this wiki.[web:10]
+This legacy function was used in earlier versions of Finnee for baseline drift correction ([2](#References)), but it is now discontinued in Finnee2024, as cyclic derivatives will remove any constant and linear drifts.
 
 ---
 
 ## References
 
-1. Erny G. Finnee 2024 – a Matlab toolbox for untargeted analysis of LC-HRMS datasets with MS1 scans acquired as continuous scans. [ChemRxiv. 2024; doi:10.26434/chemrxiv-2024-1zk33](https://chemrxiv.org/engage/chemrxiv/article-details/662bd5fb21291e5d1dcc6568) This content is a preprint and has not been peer-reviewed.
+1. Erny G. Finnee 2024 – a Matlab toolbox for untargeted analysis of LC-HRMS datasets with MS1 scans acquired as continuous scans. [ChemRxiv. 2024; doi:10.26434/chemrxiv-2024-1zk33](https://chemrxiv.org/engage/chemrxiv/article-details/662bd5fb21291e5d1dcc6568). This content is a preprint and has not been peer-reviewed.
+
+2. Erny G., Acunha T., Simó C., Cifuentes A., Alves A Background correction in separation techniques hyphenated to high-resolution mass spectrometry – Thorough correction with mass spectrometry scans recorded as profile spectra. Journal of Chromatography A, 2017; [doi:10.1016/j.chroma.2017.02.052](https://www.sciencedirect.com/science/article/pii/S0021967317303114).
